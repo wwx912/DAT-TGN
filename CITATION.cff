@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the DAT-TGN paper."
+title: "DAT-TGN: Duration-Aware Ternary Temporal Graph Network"
+type: software
+authors:
+  - family-names: Wu
+    given-names: Wangxuan
+  - family-names: Wang
+    given-names: Hui
+  - family-names: Hua
+    given-names: Qiwei
+  - family-names: Chen
+    given-names: Lei
+  - family-names: Li
+    given-names: Yicong
+  - family-names: Xu
+    given-names: Shuai
+repository-code: "https://github.com/wwx912/DAT-TGN"
+date-released: 2026-08-13
+

@@ -1,0 +1,45 @@
+USER_ID_FIELD: user_id
+ITEM_ID_FIELD: item_id
+TIME_FIELD: timestamp
+ITEM_LIST_LENGTH_FIELD: item_length
+LIST_SUFFIX: _list
+MAX_ITEM_LIST_LENGTH: 49
+
+field_separator: "\t"
+seq_separator: " "
+load_col:
+  inter: [user_id, item_id, timestamp, item_id_list, timestamp_list]
+  item: [item_id]
+benchmark_filename: [train, valid, test]
+alias_of_item_id: [item_id_list]
+
+gpu_id: "0"
+use_gpu: True
+seed: 2026
+reproducibility: True
+worker: 0
+show_progress: True
+
+epochs: 50
+train_batch_size: 256
+eval_batch_size: 256
+learner: adam
+learning_rate: 0.001
+stopping_step: 5
+eval_step: 1
+train_neg_sample_args: ~
+
+eval_args:
+  group_by: user
+  order: TO
+  mode: full
+
+metrics: [MRR, Hit, NDCG, Recall]
+topk: [1, 3, 5, 10]
+valid_metric: MRR@10
+valid_metric_bigger: True
+metric_decimal_place: 6
+
+save_dataset: False
+save_dataloaders: False
+checkpoint_dir: saved_cadre
