@@ -1,10 +1,23 @@
-# CRAFT DAT_TGN Baseline
+# CRAFT Baseline Adapter
 
-Copy these files into the CRAFT repository root:
+This directory contains the minimal adapter needed to reproduce the CRAFT
+baseline under the DAT-TGN evaluation protocol. Copy its files into the CRAFT
+repository root:
 
 `/path/to/CRAFT`
 
-The official DAT_TGN-aligned protocol is:
+The adapter consists of three shared programs:
+
+- `prepare_dat_tgn_craft_official.py`: converts processed DAT-TGN data to CRAFT input files
+- `train_craft_dat_tgn.py`: trains CRAFT and performs validation-based epoch selection
+- `evaluate_craft_dat_tgn_fullrank.py`: computes full-ranking MRR and Acc@K metrics
+
+Two launchers reproduce the official dataset workflows:
+
+- `run_craft_dat_tgn_val2013_official.sh`: ORCID Academic
+- `run_craft_jeff_test2018_official.sh`: Jeff 2018 Resume
+
+The aligned evaluation protocol is:
 
 - validation selection: train histories <= 2012, validation labels = 2013
 - final test: train histories <= 2013, test labels = 2014
@@ -13,7 +26,7 @@ The official DAT_TGN-aligned protocol is:
 - role full rank over 25 jobs
 - metrics: MRR, Acc@1, Acc@5, Acc@10
 
-Run:
+Run the ORCID workflow:
 
 ```bash
 cd /path/to/CRAFT
@@ -28,13 +41,16 @@ export DAT_TGN_MIN_EPOCHS=3
 bash run_craft_dat_tgn_val2013_official.sh 2>&1 | tee craft_dat_tgn_val2013_official.log
 ```
 
-Final files are written to:
+Run the Jeff workflow:
 
-`dat_tgn_craft_results_val2013/`
+```bash
+cd /path/to/CRAFT
 
-Expected result files:
+export JEFF_VAL_DATA_DIR=/path/to/jeff_resume_val2017
+export JEFF_TEST_DATA_DIR=/path/to/jeff_resume_test2018
 
-- `orcid_company_craft_val2013_final_fullrank_metrics.csv`
-- `orcid_company_craft_val2013_final_fullrank_metrics.json`
-- `orcid_role_craft_val2013_final_fullrank_metrics.csv`
-- `orcid_role_craft_val2013_final_fullrank_metrics.json`
+bash run_craft_jeff_test2018_official.sh 2>&1 | tee craft_jeff_test2018_official.log
+```
+
+Generated datasets, checkpoints, logs, and result files remain local and are
+not included in this repository.
